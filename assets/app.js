@@ -56,13 +56,31 @@ function setupMobileMenu() {
       }
     });
 
-    // Close when link clicked
+    // Close when regular link clicked (keeps menu open for button toggles like theme/RTL)
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         navLinks.classList.remove('open');
         toggleBtn.classList.remove('active');
         toggleBtn.setAttribute('aria-expanded', 'false');
       });
+    });
+
+    // Close on resize to desktop width
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 850 && navLinks.classList.contains('open')) {
+        navLinks.classList.remove('open');
+        toggleBtn.classList.remove('active');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Close on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+        navLinks.classList.remove('open');
+        toggleBtn.classList.remove('active');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }
     });
   }
 }
